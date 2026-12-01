@@ -1,0 +1,146 @@
+{
+  "model": "model_b",
+  "model_version": "model_b-1.1.0",
+  "algorithm": "LightGBM Quantile Regression",
+  "dataset_version": "optifreight-synthetic-v1.1",
+  "dataset_source_type": "simulated",
+  "evaluation_scope": "Simulated labels are simulation proxies, not observed outcomes; metrics do not establish real-world freight accuracy.",
+  "feature_schema_version": "1.0",
+  "test_rows": 20000,
+  "test_split_sha256": "3da8bc702f0ae4cbd90228cb4e042740ec953ddefc8ca6872f5be96dc0e2cd25",
+  "test_used_for_training_or_tuning": false,
+  "targets": {
+    "delay_minutes": {
+      "model": {
+        "p50_regression": {
+          "mae": 19.021697718711383,
+          "rmse": 24.178665742433623,
+          "r2": 0.06817309388708637
+        },
+        "pinball_loss": {
+          "p10": 3.5315734850419394,
+          "p50": 9.510848859355692,
+          "p90": 4.754416982748297
+        },
+        "quantile_coverage": {
+          "p10": 0.1071,
+          "p50": 0.5007,
+          "p90": 0.8966
+        },
+        "quantile_crossing": {
+          "p10_greater_than_p50": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "p50_greater_than_p90": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "any": {
+            "count": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "baselines": {
+        "training_empirical_quantiles": {
+          "p50_regression": {
+            "mae": 19.899847804999997,
+            "rmse": 25.14779879506833,
+            "r2": -0.008023222735544788
+          },
+          "pinball_loss": {
+            "p10": 3.71160244465,
+            "p50": 9.949923902499998,
+            "p90": 4.9029718118
+          },
+          "quantile_coverage": {
+            "p10": 0.10005,
+            "p50": 0.49845,
+            "p90": 0.89505
+          },
+          "quantile_crossing": {
+            "p10_greater_than_p50": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "p50_greater_than_p90": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "any": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
+        }
+      }
+    },
+    "incremental_cost_inr": {
+      "model": {
+        "p50_regression": {
+          "mae": 437.5425270658277,
+          "rmse": 511.6572380365316,
+          "r2": 0.3219754242105175
+        },
+        "pinball_loss": {
+          "p10": 82.24957698171112,
+          "p50": 218.77126353291385,
+          "p90": 82.11355475458541
+        },
+        "quantile_coverage": {
+          "p10": 0.10155,
+          "p50": 0.50585,
+          "p90": 0.899
+        },
+        "quantile_crossing": {
+          "p10_greater_than_p50": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "p50_greater_than_p90": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "any": {
+            "count": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "baselines": {
+        "training_empirical_quantiles": {
+          "p50_regression": {
+            "mae": 510.11782407400005,
+            "rmse": 621.3789053442473,
+            "r2": -4.667898902965817e-07
+          },
+          "pinball_loss": {
+            "p10": 104.8461656681,
+            "p50": 255.05891203700003,
+            "p90": 107.95943627579997
+          },
+          "quantile_coverage": {
+            "p10": 0.09955,
+            "p50": 0.50165,
+            "p90": 0.896
+          },
+          "quantile_crossing": {
+            "p10_greater_than_p50": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "p50_greater_than_p90": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "any": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
