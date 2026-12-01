@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: optifreight-api
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: MIGRATION_DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: MFA_ENCRYPTION_KEY
+        sync: false
+      - key: IDENTITY_FINGERPRINT_SECRET
+        sync: false
+      - key: PLATFORM_OWNER_EMAIL
+        sync: false
+      - key: PLATFORM_OWNER_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: TEXTBEE_API_KEY
+        sync: false
+      - key: BAN_SMS_ENABLED
+        value: "false"
+      - key: OSRM_TRUCK_PROFILE_CONFIRMED
+        value: "false"
+      - key: DRIVER_AUTO_BLACKLIST
+        value: "true"
