@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "project": "OptiFreight AI",
+  "status": "Model A and Model B retrained and evaluated on simulated v1.1 data with the restored 40 km combined cap; real-world validation remains outstanding",
+  "workspace_inventory": {
+    "root": "DATASETS/",
+    "file_count": 52,
+    "approximate_total_size_bytes": 514812628,
+    "includes_belgium_obu_archive_and_extraction": false,
+    "includes_requested_optifreight_zip": false,
+    "source_manifest": "DATASETS/synthetic_v1_1_release/dataset_manifest.json",
+    "raw_sources_modified": false
+  },
+  "requested_archive": {
+    "name": "OptiFreight_Synthetic_Dataset_v1.zip",
+    "present_in_workspace": false,
+    "action": "The ZIP was not available. Preserved the existing v1.0 dataset and generated a separate, manifest-verified v1.1 simulation with a 40 km combined off-route cap for retraining."
+  },
+  "model_targets": {
+    "model_a": {
+      "target": "label_score",
+      "status": "trained_and_tested_on_simulated_data",
+      "blocker": "Simulation-only metrics do not establish accuracy on observed freight outcomes."
+    },
+    "model_b": {
+      "targets": [
+        "delay_minutes",
+        "incremental_cost_inr"
+      ],
+      "status": "trained_and_tested_on_simulated_data",
+      "blocker": "Simulation-only labels are not observed delivery delays or accounting costs."
+    }
+  },
+  "sources": [
+    {
+      "name": "OptiFreight synthetic scenarios v1.0 (preserved)",
+      "path": "DATASETS/synthetic/",
+      "rows": 100000,
+      "trip_groups": 10000,
+      "source_type": "simulated",
+      "status": "preserved_not_used_for_v1.1_retraining",
+      "off_route_extra_distance_cap_km": 20,
+      "files": [
+        "simulated_backhaul_scenarios.csv",
+        "model_a_labeled.csv",
+        "model_b_labeled.csv",
+        "approved_model_a_labels.md",
+        "approved_model_b_labels.md",
+        "generation_config.json"
+      ],
+      "manifest": "DATASETS/synthetic/dataset_manifest.json",
+      "checksums_and_row_counts_verified": true,
+      "label_semantics": "Synthetic simulation proxies, not observed outcomes."
+    },
+    {
+      "name": "OptiFreight synthetic scenarios v1.1",
+      "path": "DATASETS/synthetic_v1_1_release/",
+      "rows": 100000,
+      "trip_groups": 10000,
+      "source_type": "simulated",
+      "status": "trained_and_evaluated",
+      "off_route_extra_distance_cap_km": 40,
+      "files": [
+        "simulated_backhaul_scenarios.csv",
+        "model_a_labeled.csv",
+        "model_b_labeled.csv",
+        "approved_model_a_labels.md",
+        "approved_model_b_labels.md",
+        "generation_config.json"
+      ],
+      "manifest": "DATASETS/synthetic_v1_1_release/dataset_manifest.json",
+      "checksums_and_row_counts_verified": true,
+      "split_directories": [
+        "DATASETS/splits/model_a_v1_1_release/",
+        "DATASETS/splits/model_b_v1_1_release/"
+      ],
+      "source_dataset_column_matches_version": true,
+      "label_semantics": "Synthetic simulation proxies, not observed outcomes."
+    },
+    {
+      "name": "Initial v1.1 generation (excluded)",
+      "path": "DATASETS/synthetic_v1_1/",
+      "source_type": "simulated",
+      "status": "preserved_excluded_source_dataset_identifier_mismatch",
+      "split_directories_excluded": [
+        "DATASETS/splits/model_a_v1_1/",
+        "DATASETS/splits/model_b_v1_1/"
+      ],
+      "note": "Retained unchanged; its row-level source_dataset identifier names v1.0, so neither it nor its initial splits were used for v1.1 training."
+    },
+    {
+      "name": "DataCo Supply Chain",
+      "raw_path": "DATASETS/raw/DataCoSupplyChainDataset.csv",
+      "modeling_path": "DATASETS/processed/DataCoSupplyChainDataset_modeling.csv",
+      "rows": 180519,
+      "source_type": "real",
+      "present_in_current_workspace": false,
+      "status": "historical_audit_not_present",
+      "limitations": [
+        "Not verified Indian road-freight or backhaul data.",
+        "Raw file contains direct customer identifiers and credentials; do not use it as model input.",
+        "Available labels/features do not satisfy the project target contract."
+      ]
+    },
+    {
+      "name": "Tokenized access logs",
+      "raw_path": "DATASETS/raw/tokenized_access_logs.csv",
+      "modeling_path": "DATASETS/processed/tokenized_access_logs_modeling.csv",
+      "rows": 469977,
+      "source_type": "real",
+      "present_in_current_workspace": false,
+      "status": "excluded",
+      "limitations": [
+        "Web access behavior is not vehicle movement or freight outcome data."
+      ]
+    },
+    {
+      "name": "Olist Brazilian e-commerce",
+      "path": "DATASETS/extracted/olist/",
+      "files": 9,
+      "source_type": "real",
+      "present_in_current_workspace": false,
+      "status": "not_approved_for_training",
+      "limitations": [
+        "Brazilian e-commerce, not Indian road-freight ground truth.",
+        "Personal and location fields require a dedicated privacy/schema audit."
+      ]
+    },
+    {
+      "name": "SynDelay",
+      "path": "DATASETS/repositories/syndelay/syndelay-main/data/syndelay_v1.csv",
+      "rows": 155488,
+      "source_type": "synthetic",
+      "present_in_current_workspace": false,
+      "status": "blocked_pending_label_mapping",
+      "limitations": [
+        "Source README does not define the 0/1/2 label semantics.",
+        "Do not map the classification label to project delay or cost targets without primary-source definitions and approval."
+      ]
+    },
+    {
+      "name": "SimMD CVRP",
+      "path": "DATASETS/repositories/sim_multi_depot_cvrp/",
+      "files": 601,
+      "source_type": "synthetic",
+      "present_in_current_workspace": false,
+      "status": "routing_research_only",
+      "limitations": [
+        "Simulated routing instances do not supply observed cargo-match or delivery outcomes."
+      ]
+    },
+    {
+      "name": "Belgium OBU (Kaggle giobbu/belgium-obu)",
+      "archive_path": "DATASETS/Belgium_OBU/archive (2).zip",
+      "extraction_path": "DATASETS/extracted/belgium_obu_archive_2/",
+      "present_in_current_workspace": false,
+      "present_in_workspace": false,
+      "archive_sha256": "1da2028eb92f630abe92167b1fc9debfdbf79139c5877402d0602b59b9047875",
+      "archive_size_bytes": 2841719502,
+      "archive_entries": 34,
+      "uncompressed_size_bytes": 11417903798,
+      "csv_rows": 301483881,
+      "csv_quality": {
+        "blank_rows": 0,
+        "unexpected_width_rows": 0,
+        "empty_values_by_position": [
+          13136199,
+          0,
+          0,
+          0
+        ],
+        "position_0_timestamp_like_values": 288347682,
+        "position_0_timestamp_timezone": "naive_text_format; timezone_semantics_unknown",
+        "epoch_timestamp_candidates": 0,
+        "nonfinite_numeric_values": 0
+      },
+      "file_counts": {
+        "csv": 29,
+        "json": 4,
+        "gif": 1
+      },
+      "source_type": "real",
+      "status": "historical_audit_not_present_in_current_workspace",
+      "owner_reported_license_approval": true,
+      "independent_license_review": false,
+      "limitations": [
+        "ZIP CRC validation passed and extracted byte totals matched; the original archive was preserved.",
+        "Full scan found 301,483,881 rows across headerless four-column CSVs; position 0 is timezone-naive timestamp-like with 4.36% blanks, while meanings and units remain unknown.",
+        "Street GeoJSON feature properties are empty, and a CSV-to-road-segment join key is not established.",
+        "License approval is owner-reported and has not been independently reviewed.",
+        "Traffic/movement data does not provide Model A match outcomes, Model B same-event route re-entry timestamps, or INR trip-cost labels.",
+        "Belgium historical data is not verified Indian road-freight ground truth."
+      ]
+    }
+  ],
+  "training": {
+    "performed": true,
+    "source_type": "simulated",
+    "artifacts_present": true,
+    "artifact_count": 7,
+    "metadata_present": true,
+    "evaluation_reports_present": true,
+    "test_rows_per_model": 20000,
+    "test_used_for_training_or_tuning": false,
+    "split_datasets_present": true,
+    "split_rows_per_model": {
+      "train": 60000,
+      "validation": 20000,
+      "test": 20000
+    },
+    "metrics_scope": "Simulation-only; not real-world freight accuracy.",
+    "preparation_tool": "ml/training/prepare_splits.py",
+    "preparation_tool_executed_on_project_data": true,
+    "dataset_version": "optifreight-synthetic-v1.1",
+    "model_versions": {
+      "model_a": "model_a-1.1.0",
+      "model_b": "model_b-1.1.0"
+    },
+    "off_route_extra_distance_cap_km": 40,
+    "v1_0_artifacts_preserved_in": [
+      "ml/models/v1.0/",
+      "ml/reports/v1.0/"
+    ]
+  }
+}
