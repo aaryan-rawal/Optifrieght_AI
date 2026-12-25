@@ -67,7 +67,7 @@ export function RequirePortalAccess() {
   }
 
   if (user.role === "client") {
-    if (isClientArea || isSharedAccountArea || path === "/" || path === "/history") {
+    if (path === "/portal" || isClientArea || isSharedAccountArea || path === "/" || path === "/history") {
       return <Outlet />;
     }
     if (path === "/portals") return <Navigate to="/" replace />;
