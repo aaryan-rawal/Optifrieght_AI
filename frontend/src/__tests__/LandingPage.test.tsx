@@ -1,3 +1,4 @@
+import { LocaleProvider } from "../state/LocaleProvider";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
@@ -7,11 +8,13 @@ import { ThemeProvider } from "../state/ThemeProvider";
 describe("LandingPage", () => {
   it("explains the project and links to the existing auth flows", () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter>
-          <LandingPage />
-        </MemoryRouter>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <MemoryRouter>
+            <LandingPage />
+          </MemoryRouter>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     expect(screen.getByRole("heading", { name: /make the miles you already drive/i })).toBeTruthy();

@@ -1,3 +1,4 @@
+import { LocaleProvider } from "../state/LocaleProvider";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -23,14 +24,16 @@ describe("LoginPage", () => {
 
   it("sends a successful sign-in to the protected portal home", async () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter initialEntries={["/login"]}>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/portal" element={<p>Portal destination</p>} />
-          </Routes>
-        </MemoryRouter>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/login"]}>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/portal" element={<p>Portal destination</p>} />
+            </Routes>
+          </MemoryRouter>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     fireEvent.change(screen.getByLabelText("Name, phone number or email"), { target: { value: "driver@example.com" } });

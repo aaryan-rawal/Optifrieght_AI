@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { LocaleProvider } from "../state/LocaleProvider";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RegisterPage } from "../pages/RegisterPage";
@@ -39,25 +40,29 @@ describe("RegisterPage", () => {
 
   it("shows only the four public registration roles", () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter>
-          <RegisterPage />
-        </MemoryRouter>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <MemoryRouter>
+            <RegisterPage />
+          </MemoryRouter>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     expect(
-      screen.getAllByRole("option").map((option) => option.textContent),
+      within(screen.getByRole("combobox", { name: "Account type" })).getAllByRole("option").map((option) => option.textContent),
     ).toEqual(["Client", "Company", "Company Admin", "Driver"]);
   });
 
   it("registers a Company account as an organization owner", async () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter>
-          <RegisterPage />
-        </MemoryRouter>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <MemoryRouter>
+            <RegisterPage />
+          </MemoryRouter>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Fleet Owner" } });
@@ -85,11 +90,13 @@ describe("RegisterPage", () => {
 
   it("does not display an OTP returned by an API", async () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter>
-          <RegisterPage />
-        </MemoryRouter>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <MemoryRouter>
+            <RegisterPage />
+          </MemoryRouter>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Test User" } });
@@ -107,11 +114,13 @@ describe("RegisterPage", () => {
 
   it("registers a Company Admin only against an approved company", async () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter>
-          <RegisterPage />
-        </MemoryRouter>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <MemoryRouter>
+            <RegisterPage />
+          </MemoryRouter>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     fireEvent.change(screen.getByRole("combobox", { name: "Account type" }), { target: { value: "organization_admin" } });
@@ -145,11 +154,13 @@ describe("RegisterPage", () => {
 
   it("requires and submits an approved company for driver registration", async () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter>
-          <RegisterPage />
-        </MemoryRouter>
-      </ThemeProvider>,
+      <LocaleProvider>
+        <ThemeProvider>
+          <MemoryRouter>
+            <RegisterPage />
+          </MemoryRouter>
+        </ThemeProvider>
+      </LocaleProvider>,
     );
 
     fireEvent.change(screen.getByRole("combobox", { name: "Account type" }), { target: { value: "driver" } });

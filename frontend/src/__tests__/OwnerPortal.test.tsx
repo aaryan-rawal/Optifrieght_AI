@@ -10,6 +10,7 @@ import { OwnerCompanyProfilePage } from "../pages/OwnerCompanyProfilePage";
 import { OwnerClientProfilePage } from "../pages/OwnerClientProfilePage";
 import { CustomizationRequestPage } from "../pages/CustomizationRequestPage";
 
+vi.mock("../api/client", async () => ({ api: (await import("../api/httpApi")).httpApi }));
 afterEach(() => {
   cleanup();
   window.sessionStorage.clear();
