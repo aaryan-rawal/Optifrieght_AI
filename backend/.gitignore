@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+alembic/versions/*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
