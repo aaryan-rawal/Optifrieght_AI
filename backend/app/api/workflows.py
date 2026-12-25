@@ -1480,7 +1480,7 @@ async def available_companies(db: AsyncSession = Depends(get_db)):
         select(Organization).where(
             Organization.status == "active",
             Organization.approval_status == "approved",
-            Organization.id.in_(select(DemoSubscription.organization_id).where(
+            cast(Organization.id, String).in_(select(DemoSubscription.organization_id).where(
                 DemoSubscription.status == "active",
                 DemoSubscription.current_period_end > now,
             )),
