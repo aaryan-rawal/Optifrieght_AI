@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+HANDOVER_PRIVATE_CONFIG.txt
+
+# Local datasets and archived models
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+!data/**/.gitkeep
+*.pbf
+*.osrm*
+!/routing/Dockerfile.osrm
+!/routing/docker-compose.osrm.yml
+ml/models/*
+!ml/models/.gitkeep
+*.joblib
+*.pt
+
+# Operating system and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+# Project datasets and research archives (keep manifests/documentation tracked)
+DATASETS/raw/*
+DATASETS/source_archives/*
+DATASETS/Belgium_OBU/
+DATASETS/extracted/*
+DATASETS/repositories/*
+DATASETS/processed/*
+!DATASETS/**/.gitkeep
+
+# Private user-uploaded compliance documents
+backend/uploads/
+!/ml/models/model_a.metadata.json
+!/ml/models/model_a.txt
+!/ml/models/model_b.metadata.json
+!/ml/models/model_b_delay_minutes_p10.txt
+!/ml/models/model_b_delay_minutes_p50.txt
+!/ml/models/model_b_delay_minutes_p90.txt
+!/ml/models/model_b_incremental_cost_inr_p10.txt
+!/ml/models/model_b_incremental_cost_inr_p50.txt
+!/ml/models/model_b_incremental_cost_inr_p90.txt
+/demo_accounts.csv
+/OPTIFREIGHT_AI_COMPLETE_HANDOVER.md
+/frontend/package-lock_root.json
+/ml/README1.md
+/DATASETS/reproduction/
+/DATASETS/splits/**/*.csv
+/DATASETS/synthetic*/*.csv
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+*.zip
