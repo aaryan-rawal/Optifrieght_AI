@@ -1,0 +1,138 @@
+{
+  "model": "model_a",
+  "model_version": "model_a-1.1.0",
+  "algorithm": "LightGBM Regressor",
+  "dataset_version": "optifreight-synthetic-v1.1",
+  "feature_schema_version": "1.0",
+  "trained_at_utc": "2026-11-25T06:31:34.034968+00:00",
+  "seed": 42,
+  "dataset_source_type": "simulated",
+  "evaluation_scope": "Simulated labels are simulation proxies, not observed outcomes; metrics do not establish real-world freight accuracy.",
+  "split_manifest_sha256": "e7068d808660d66c06eafbd617dfdf9ed199927d56e93ce5582192e20349458c",
+  "input_sha256": "9151078a113f0f7577a1eeba5a9050fd3ec8363b39153a88d0532d0b9313c0d5",
+  "label_definition_sha256": "9cb0259f0117ab6ddee49e1518209fa2206ce109f8ca1a197f154bcd91980964",
+  "target_definitions": {
+    "label_score": {
+      "unit": "score points on the approved 0-100 scale",
+      "definition_file": "label_definition"
+    }
+  },
+  "source_datasets": [
+    "optifreight-synthetic-v1.1"
+  ],
+  "split_sha256": {
+    "train": "cbcce3f955947a0f6de9f98ccedbfd2754a651e91d1b074be50e44467f3c9ce5",
+    "validation": "fb72bd0f241d4a5e364fe3a28f0b1f793dac9efa47c6288f63004865c9499e2d",
+    "test": "fdcaeaecfbe57f53d894f8151a61caf069485678ae64a184ba1687ab9d519afe"
+  },
+  "group_column": "trip_id",
+  "split_method": "chronological trip-group split with strictly non-overlapping timestamp ranges",
+  "timestamp_column": "observed_at",
+  "timezone_source_column": "timestamp_source_timezone",
+  "timestamp_normalization": "ISO-8601 timestamps normalized to UTC; source timezone metadata retained.",
+  "timestamp_source_counts": {
+    "Asia/Kolkata": 100000
+  },
+  "leakage_audit": {
+    "trip_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "vehicle_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "driver_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "cargo_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 20000
+    },
+    "route_corridor_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 2000
+    },
+    "source_record_id": {
+      "train_validation_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "validation_test_overlap_count": 0,
+      "unseen_test_group_count": 20000
+    }
+  },
+  "allowed_entity_overlap_columns": [],
+  "validation_metrics_adequacy": {
+    "validation_rows": 20000,
+    "minimum_rows_for_reportable_metrics": 100,
+    "sufficient_for_reporting": true
+  },
+  "targets": {
+    "label_score": {
+      "artifact": "model_a.txt",
+      "artifact_sha256": "dd174d7cc6a49726e1fe56d50e39b93199392217c522ddd792a761978ef1bb89",
+      "features": [
+        "cargo_weight_kg",
+        "available_payload_kg",
+        "payload_utilization",
+        "extra_distance_km",
+        "extra_active_minutes",
+        "pickup_offset_km",
+        "drop_offset_km",
+        "original_route_distance_km",
+        "net_contribution_inr",
+        "pickup_window_slack_minutes"
+      ],
+      "validation_metrics": {
+        "mae": 4.447996975041867,
+        "rmse": 5.607504612503532,
+        "r2": 0.1423360640660708
+      },
+      "train_rows": 60000,
+      "validation_rows": 20000,
+      "best_iteration": 50
+    }
+  },
+  "test_evaluation": {
+    "test_rows": 20000,
+    "adequacy": {
+      "minimum_rows_for_reportable_test_metrics": 100,
+      "sufficient_for_reporting": true
+    },
+    "test_split_sha256": "fdcaeaecfbe57f53d894f8151a61caf069485678ae64a184ba1687ab9d519afe",
+    "targets": {
+      "label_score": {
+        "model": {
+          "mae": 4.462104836211473,
+          "rmse": 5.594550278855076,
+          "r2": 0.14143164512919004
+        },
+        "baselines": {
+          "training_mean": {
+            "mae": 4.7521841610047995,
+            "rmse": 6.038127585052531,
+            "r2": -0.0001130298400999763
+          },
+          "training_median": {
+            "mae": 4.710093479,
+            "rmse": 6.070128583236287,
+            "r2": -0.010741962128429261
+          }
+        }
+      }
+    },
+    "test_used_for_training_or_tuning": false,
+    "report_artifact": "ml/reports/model_a_evaluation.json",
+    "report_sha256": "3bdac6cb02659ca05067499857ca04155801d8ca4421827cd8c7a4c7ab8f8009"
+  }
+}
